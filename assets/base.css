@@ -908,6 +908,6 @@
     .plate-wide{ grid-column: auto !important; }
     .plate-section-title{ font-size: 26px !important; }
 
-    /* full-bleed Margin Studies section uses its own inner padding utilities */
+    /* full-bleed Degrees of Light section uses its own inner padding utilities */
     #proj-4 > div{ padding-left: 20px !important; padding-right: 20px !important; }
   }

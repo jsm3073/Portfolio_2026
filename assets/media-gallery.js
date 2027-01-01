@@ -15,6 +15,34 @@
     img.src = new URL(src, siteRoot).href;
     img.style.display = '';
   }
+  /* List style: the cover, then every uploaded image in order, one per row at its own proportions. */
+  function renderList(gallery, project) {
+    const items = [];
+    if (project.cover?.src) items.push({ src: project.cover.src, alt: project.cover.alt || project.title, caption: '' });
+    project.sections.forEach(group => group.images.forEach(item => { if (item.src) items.push(item); }));
+    const total = String(items.length).padStart(2, '0');
+    items.forEach((item, index) => {
+      const number = String(index + 1).padStart(2, '0');
+      const figure = element('figure', 'series-item');
+      const frame = element('div', 'series-frame');
+      if (item.type === 'video') {
+        window.PortfolioVideo.mount(frame, item);
+      } else {
+        const button = element('button', 'image-zoom'); button.type = 'button';
+        button.setAttribute('aria-label', `Enlarge ${item.alt || item.caption || 'image ' + number}`);
+        button.setAttribute('aria-haspopup', 'dialog');
+        const img = element('img', 'series-img');
+        img.decoding = 'async'; if (index > 0) img.loading = 'lazy'; else img.fetchPriority = 'high';
+        button.append(img); frame.append(button);
+        setImage(img, item.src, item.alt || item.caption || project.title);
+      }
+      const caption = element('figcaption', 'series-caption');
+      caption.append(element('span', 'plate-id', `${number} / ${total}`), element('span', 'plate-caption', item.caption || ''));
+      figure.append(frame, caption); gallery.append(figure);
+    });
+    const countLabel = document.querySelector('[data-plate-count]');
+    if (countLabel) countLabel.textContent = `${items.length} works · End of project`;
+  }
   window.renderPortfolioMedia = function(data) {
     if (!Array.isArray(data?.projects)) return;
     for (const project of data.projects) {
@@ -29,6 +57,7 @@
       const gallery = document.querySelector(`[data-project-gallery="${project.id}"]`);
       if (!gallery) continue;
       gallery.replaceChildren();
+      if (gallery.dataset.galleryStyle === 'list') { renderList(gallery, project); continue; }
       const toc = document.querySelector('.project-toc');
       toc.replaceChildren();
       const overview = element('a', '', 'Overview'); overview.href = '#overview'; toc.append(overview);

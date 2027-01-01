@@ -44,7 +44,7 @@
 - The Last Archive: `projects/the-last-archive.html`
 - Off Grid: `projects/off-grid.html`
 - Urban Stitch: `projects/urban-stitch.html`
-- Margin Studies: `projects/margin-studies.html`
+- Degrees of Light: `projects/margin-studies.html`
 - House Repair, Uljin: `projects/house-repair-uljin.html`
 
 대표 이미지, 갤러리 순서, 캡션, 구획 제목은 기존 편집 화면에서 수정합니다. 미리보기는 선택한 작품의 상세 페이지에 저장 전 변경 사항을 표시합니다. 메인, 상세 페이지, 다음 작품 썸네일이 같은 이미지 목록을 참조합니다.

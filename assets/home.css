@@ -30,3 +30,5 @@ html{scroll-padding-top:100px;scroll-behavior:auto}body{margin:0;font-size:16px;
 .section#biography>.grid.mt-32>.smallcaps{grid-column:1!important}
 .section#biography>.grid.mt-32>.col-span-10{grid-column:2!important}
 @media(max-width:820px){.section#biography>.grid.mt-32>.col-span-10{grid-column:1!important}}
+/* Portrait cover cropped into a landscape card: keep the skylight and light shaft in frame */
+.archive-card .work-image img.idx-thumb--portrait{object-position:50% 40%}

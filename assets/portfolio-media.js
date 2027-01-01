@@ -292,12 +292,12 @@ window.PORTFOLIO_MEDIA = {
                      },
                      {
                          "id":  "project-05",
-                         "title":  "Margin Studies",
+                         "title":  "Degrees of Light",
                          "sectionId":  "proj-4",
                          "modalId":  "project-05-modal",
                          "cover":  {
-                                       "src":  "",
-                                       "alt":  "Margin Studies"
+                                       "src":  "image/uploads/project-05/99f83ea1021e451086f68a06e7a811e3.jpg",
+                                       "alt":  "Degrees of Light"
                                    },
                          "sections":  [
                                           {
@@ -305,27 +305,27 @@ window.PORTFOLIO_MEDIA = {
                                               "label":  "i. Fragments",
                                               "images":  [
                                                              {
-                                                                 "id":  "p05-image-1",
-                                                                 "src":  "",
-                                                                 "caption":  "Fragments A–D · block residue · 1:200",
+                                                                 "id":  "3aee81c5-8fe0-416f-bd13-bbd44090c4e2",
+                                                                 "src":  "image/uploads/project-05/88f0d1ce892b4206822548cfcc75fa4c.png",
+                                                                 "caption":  "",
                                                                  "alt":  "",
                                                                  "layout":  "wide",
                                                                  "fit":  "contain"
                                                              },
                                                              {
-                                                                 "id":  "p05-image-2",
-                                                                 "src":  "",
-                                                                 "caption":  "Fragment B · figure-ground",
+                                                                 "id":  "a92aa942-d741-4026-ab48-4e328d0c3223",
+                                                                 "src":  "image/uploads/project-05/45dce280a3004b3eb839cd46ddd577fe.png",
+                                                                 "caption":  "",
                                                                  "alt":  "",
-                                                                 "layout":  "half",
+                                                                 "layout":  "wide",
                                                                  "fit":  "contain"
                                                              },
                                                              {
-                                                                 "id":  "p05-image-3",
-                                                                 "src":  "",
-                                                                 "caption":  "Fragment D · figure-ground",
+                                                                 "id":  "801a3302-e750-4f79-83c9-e72fce6b5b6f",
+                                                                 "src":  "image/uploads/project-05/e2907cb74b5541f3b61154d1789ddbf9.png",
+                                                                 "caption":  "",
                                                                  "alt":  "",
-                                                                 "layout":  "half",
+                                                                 "layout":  "wide",
                                                                  "fit":  "contain"
                                                              }
                                                          ]
