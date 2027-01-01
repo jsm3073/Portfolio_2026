@@ -1,0 +1,153 @@
+/* Words, order and colours for the detail diagram. Edit this file to change the text. */
+(window.DETAIL_CONTENT ||= {})['detail-01'] = {
+  name: 'Roof, wall and floor',
+  title: 'Detail 01, roof, wall and floor, exploded by scroll',
+
+  /* Left out of the 3D so the roof reads as a few clear pieces: [layer code, start of object name]. Delete a line to bring it back. */
+  hidden: [['R1'], ['R3'], ['R7', 'pedestal'], ['R7', 'adjustable'], ['R7', 'clamp bolt'], ['R7', 'EPDM'], ['R5', 'standoff']],
+
+  /* Groups travel together. `codes` are the Rhino layer codes; distance comes from the model.
+     `fan` opens a build-up layer by layer, in feet. `spread` scales the Rhino distance; `travel` replaces it. */
+  groups: {
+    skin:  { codes: ['05', '06', 'R7'], spread: .85 },
+    roof:  { codes: ['07', 'R1', 'R2', 'R3', 'R4', 'R5', 'R6'], spread: .5,
+             fan: { R2: [0, 0, 1.6], R4: [0, 0, 3.6], R5: [0, 0, 3.6] } },
+    wall:  { codes: ['W5'], spread: .5 },
+    floor: { codes: ['F1', 'F2'], travel: [22, 0, 4] }
+  },
+
+  /* move: how far each group has travelled (1 = fully exploded). frame: what the camera fits. focus: what stays in colour. */
+  steps: [
+    { name: 'Assembled', title: 'One slice, roof to footing.',
+      text: 'A twelve-foot slice through the building, from the glass down to the drain gravel. Scroll to take it apart.',
+      move: {}, frame: '*', focus: '*', labels: [] },
+
+    { name: 'Skin', title: 'Glass and ceramic, one grid.',
+      text: 'Glass and ceramic panels share a single diagonal grid. Stainless button clamps hold them at the nodes and along the edges.',
+      move: { skin: .3 }, frame: ['05', '06', 'R7', '07'], focus: ['05', '06', 'R7'],
+      labels: ['ceramic', 'glass', 'clamp'] },
+
+    { name: 'Roof', title: 'The roof under the roof.',
+      text: 'The weather line sits below the panels. Three pieces: rails on membrane, insulation, and a deck. The section drawing shows the full build-up.',
+      move: { skin: 1, roof: 1, fan: 1 }, frame: ['07', 'R1', 'R2', 'R3', 'R4', 'R5', 'R6'],
+      focus: ['07', 'R1', 'R2', 'R3', 'R4', 'R5', 'R6'],
+      labels: ['rail', 'sbs', 'polyiso', 'deck'] },
+
+    { name: 'Wall', title: 'Stone, tied back.',
+      text: 'The rubble veneer bears on the footing. Stainless ties reach through the mineral wool to hold it to the concrete.',
+      move: { skin: 1, roof: 1, fan: 1, wall: 1 }, frame: ['W5', 'W3', '10', 'F8', 'F9'],
+      focus: ['W2', 'W3', 'W4', 'W5', 'W5m', 'W7', 'W8', '10', 'F8', 'F9'],
+      labels: ['gutter', 'wool', 'tie', 'veneer', 'concrete', 'drain'] },
+
+    { name: 'Floor', title: 'Stone on timber.',
+      text: 'A stone floor on a reinforced mortar bed, over plywood and treated joists. Posts and piers hold it above the crawlspace.',
+      move: { skin: 1, roof: 1, fan: 1, wall: 1, floor: 1 }, frame: ['F1', 'F2', 'F3', 'F4', 'F5', 'F7'],
+      focus: ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F10', 'L1'],
+      labels: ['stone', 'bed', 'ply', 'joist', 'girder', 'post', 'pier'] },
+
+    { name: 'Structure', title: 'What is left standing.',
+      text: 'Glulam beams carry a timber diagrid. Steel plates join the members, and a concrete wall takes them to the ground.',
+      move: { skin: 1, roof: 1, fan: 1, wall: 1, floor: 1 }, frame: ['01', '02', '03', '10', 'F8'],
+      focus: ['01', '02', '03', '04', '10', '12', 'F8'],
+      labels: ['diagrid', 'beam', 'steel', 'concrete', 'footing'] },
+
+    { name: 'All parts', title: 'Every part, in order.',
+      text: 'Drag to turn the model. Select any part to see what it is.',
+      move: { skin: .8, roof: 1, fan: 1, wall: 1, floor: 1 }, frame: '*', focus: '*', labels: [] }
+  ],
+
+  /* part: [layer code, start of the Rhino object name] */
+  labels: {
+    ceramic:  { part: ['05', ''], at: [.35, .5] },
+    glass:    { part: ['06', ''], at: [.8, .6] },
+    clamp:    { part: ['R7', 'button'], at: [.6, .75] },
+    rail:     { part: ['R5', 'aluminium'], at: [.75, .2] },
+    sbs:      { part: ['R4', ''], at: [.9, .3] },
+    cover:    { part: ['R3', ''], at: [.9, .4] },
+    polyiso:  { part: ['R2', ''], at: [.8, .5] },
+    vapor:    { part: ['R1', ''], at: [.7, .6] },
+    curb:     { part: ['R6', ''], at: [.7, .7] },
+    deck:     { part: ['07', ''], at: [.5, .8] },
+    gutter:   { part: ['W8', 'eave'], at: [.8, .5] },
+    wool:     { part: ['W3', ''], at: [.8, .3] },
+    tie:      { part: ['W4', 'adjustable tie: pintle'], at: [.8, .5] },
+    veneer:   { part: ['W5', ''], at: [.8, .6] },
+    concrete: { part: ['10', ''], at: [.9, .5] },
+    drain:    { part: ['F9', 'drain'], at: [.8, .8] },
+    stone:    { part: ['F1', 'stone'], at: [.8, .3] },
+    bed:      { part: ['F1', 'reinforced'], at: [.8, .5] },
+    ply:      { part: ['F2', 'plywood subfloor'], at: [.6, .6] },
+    joist:    { part: ['F3', ''], at: [.8, .4] },
+    girder:   { part: ['F4', ''], at: [.8, .6] },
+    post:     { part: ['F5', ''], at: [.8, .6] },
+    pier:     { part: ['F7', 'concrete'], at: [.8, .8] },
+    diagrid:  { part: ['02', ''], at: [.7, .2] },
+    beam:     { part: ['01', ''], at: [.9, .3] },
+    steel:    { part: ['04', ''], at: [.7, .5] },
+    footing:  { part: ['F8', 'continuous footing 3-6'], at: [.9, .9] }
+  },
+
+  /* First match wins: [layer code, start of object name, label, specification, material] */
+  parts: [
+    ['01', '', 'Primary beam', 'Glulam', 'glulam'],
+    ['02', '', 'Diagrid', 'Glulam', 'glulam'],
+    ['03', '', 'Posts and wall-head blocking', 'Glulam', 'glulam'],
+    ['04', '', 'Connections', 'Steel', 'steel'],
+    ['05', '', 'Ceramic panel', 'Roof skin', 'ceramic'],
+    ['06', '', 'Glass panel', 'Roof skin', 'glass'],
+    ['07', '', 'Deck and flashing', 'With caps and gutters', 'metal'],
+    ['10', '', 'Wall and columns', 'Concrete', 'concrete'],
+    ['12', '', 'Grout and seals', '', 'grout'],
+    ['F1', 'stone', 'Stone floor', '1¼ in', 'stoneLight'],
+    ['F1', 'setting', 'Setting mortar', '¼ in', 'grout'],
+    ['F1', 'reinforced', 'Mortar bed', '1¼ in, 2×2 mesh', 'grout'],
+    ['F1', 'cleavage', 'Cleavage membrane', '15 lb felt', 'membrane'],
+    ['F2', 'plywood subfloor', 'Plywood subfloor', '19/32 in, T&G', 'plywood'],
+    ['F2', 'plywood underlayment', 'Plywood underlayment', '15/32 in', 'plywood'],
+    ['F3', '', 'Joists', '2×12 at 16 in, treated', 'lumber'],
+    ['F4', '', 'Girder', 'Glulam, 6¾ × 15 in', 'glulam'],
+    ['F5', '', 'Post', '6×6, treated', 'lumber'],
+    ['F6', 'joist hanger', 'Joist hanger', 'Steel', 'steel'],
+    ['F6', 'girder seat', 'Girder seat', 'Steel', 'steel'],
+    ['F6', 'post cap', 'Post cap', 'Steel', 'steel'],
+    ['F6', 'post base', 'Post base', 'Steel', 'steel'],
+    ['F6', 'anchor', 'Anchor rod', '⅝ in', 'steel'],
+    ['F6', 'ledger', 'Ledger through-bolt', 'Steel', 'steel'],
+    ['F7', 'concrete pier', 'Pier', 'Concrete, 12 × 12 in', 'concrete'],
+    ['F7', 'pad', 'Pad footing', 'Concrete, 24 × 24 × 12 in', 'concrete'],
+    ['F8', 'continuous', 'Continuous footing', 'Concrete', 'concrete'],
+    ['F8', 'stem', 'Stem wall', 'Concrete', 'concrete'],
+    ['F9', '4in', 'Footing drain', '4 in, perforated', 'membrane'],
+    ['F9', 'drain gravel', 'Drain gravel', 'Around a 4 in drain', 'gravel'],
+    ['F10', '', 'Vapor retarder', '15 mil, over the crawlspace', 'sheet'],
+    ['L1', '', 'Ledger', '3×12, treated', 'lumber'],
+    ['R1', '', 'Vapor retarder', 'Self-adhered', 'membrane'],
+    ['R2', '', 'Polyiso insulation', '4 in, two staggered layers', 'polyiso'],
+    ['R3', '', 'Cover board', '½ in', 'board'],
+    ['R4', '', 'SBS membrane', 'Two-ply', 'membrane'],
+    ['R5', 'aluminium', 'Hat rail', 'Aluminium, at 16 in', 'metalLight'],
+    ['R5', 'standoff', 'Standoff clip', 'With thermal pad', 'steel'],
+    ['R6', '', 'Skylight curb', 'Insulated, membrane-wrapped', 'curb'],
+    ['R7', 'button', 'Button clamp', 'Stainless, 2½ in dia.', 'steel'],
+    ['R7', 'clamp bolt', 'Clamp bolt', 'Stainless, ⅜ in', 'steel'],
+    ['R7', 'EPDM', 'EPDM pad', 'Under the clamps', 'membrane'],
+    ['R7', 'adjustable', 'Adjustable pedestal', 'Aluminium', 'metalLight'],
+    ['R7', 'pedestal', 'Pedestal base plate', 'On the membrane', 'metalLight'],
+    ['W2', '', 'Air and water membrane', 'Fluid-applied', 'airBarrier'],
+    ['W3', '', 'Mineral wool', '4 in', 'wool'],
+    ['W4', '', 'Veneer ties', 'Stainless, 16 × 16 in', 'steel'],
+    ['W5', '', 'Stone veneer', 'Rubble, 5 in', 'stone'],
+    ['W5m', '', 'Grout fill', 'Below the flashing', 'grout'],
+    ['W6', '', 'Interior thin stone', 'Rubble, 1¼ in', 'stoneLight'],
+    ['W6b', '', 'Setting bed', '¾ in', 'grout'],
+    ['W7', 'drainage', 'Drainage board', 'Below grade', 'membrane'],
+    ['W7', 'rigid', 'Rigid insulation', '2 in, below grade', 'polyiso'],
+    ['W8', 'eave', 'Eave gutter', '', 'metal'],
+    ['W8', 'lintel', 'Lintel', 'Galvanized, L3½ × 3½ × ¼ in', 'steel'],
+    ['W8', 'through-wall', 'Through-wall flashing', 'Stainless', 'metalLight'],
+    ['W8', 'vent', 'Crawlspace vent', 'Stainless sleeve and louvre', 'metalLight'],
+    ['W8', 'insect', 'Insect screen', '', 'steel'],
+    ['W8', 'soffit', 'Soffit closure', '', 'metal'],
+    ['W8', 'weep', 'Weep tube', '⅜ in', 'membrane']
+  ]
+};
